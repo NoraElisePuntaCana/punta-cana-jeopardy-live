@@ -1,5 +1,5 @@
 const http=require('http'),fs=require('fs'),crypto=require('crypto');
-const G=require('./questions.json'), rooms=new Map(), cats=['Barneskolen','Lurespørsmål','Ikke gå på trynet','Geografi og ferie','Tall og tid','Dette BURDE du kunne'];
+const G=require('./questions.json'), rooms=new Map(), cats=['Barneskolen','IQ på ferie','Ikke gå på trynet','Geografi og ferie','Tall og tid','Dette BURDE du kunne'];
 const token=()=>crypto.randomBytes(24).toString('hex');
 function view(r,t){let host=t===r.host, a=r.active;return {code:r.code,host,me:r.players.find(p=>p.id===t)?.name,players:r.players.map(({name,score})=>({name,score})),board:r.board,used:r.used,minus:r.minus,finished:r.finished,cats,active:a?{key:a.key,question:G[a.c][a.i][0],value:a.value,buzz:r.players.find(p=>p.id===a.buzz)?.name,eligible:!a.buzz&&!a.done&&!a.tried.includes(t),done:a.done,deadline:a.deadline,answer:host||a.reveal?G[a.c][a.i][1]:null,reveal:a.reveal}:null};}
 function fail(s){throw Error(s)}
